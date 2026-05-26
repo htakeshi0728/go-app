@@ -7,8 +7,17 @@ export default function Home() {
 
   useEffect(() => {
     fetch("https://go-app-ucc8.onrender.com/jobs")
-      .then((res) => res.json())
-      .then((data) => setJobs(data));
+      .then((res) => {
+        console.log("レスポンス:", res);
+        return res.json();
+      })
+      .then((data) => {
+        console.log("データ:", data);
+        setJobs(data);
+      })
+      .catch((err) => {
+        console.error("エラー:", err);
+      });
   }, []);
 
   const apply = async (jobId: number) => {
@@ -22,6 +31,8 @@ export default function Home() {
   return (
     <main style={{ padding: "20px", fontFamily: "sans-serif" }}>
       <h1>案件一覧</h1>
+
+      {jobs.length === 0 && <p>読み込み中 or データなし</p>}
 
       {jobs.map((job: any) => (
         <div
